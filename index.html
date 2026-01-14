@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SkillNexus - Professional peer-to-peer skill sharing platform.">
+    <title>Skillswap - Learn from Experts, Live</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script src="https://unpkg.com/heroicons@2.0.18/dist/heroicons.min.js"></script>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <header class="bg-white sticky top-0 z-50 shadow-sm border-b border-slate-100">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center space-x-2 group">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 text-teal-600 transition group-hover:text-teal-700">
+                    <path d="M11.7 2.805a.75.75 0 01.6 0A60.65 60.65 0 0122.83 8.72a.75.75 0 01-.231 1.337 49.949 49.949 0 00-9.902 3.912l-.003.002-.34.18a.75.75 0 01-.707 0A50.009 50.009 0 001.402 10.06a.75.75 0 01-.231-1.337A60.653 60.653 0 0111.7 2.805z" />
+                    <path d="M13.06 15.473a48.45 48.45 0 017.666-3.282c.134 1.414.22 2.843.255 4.285a.75.75 0 01-.46.71 47.878 47.878 0 00-8.105 4.342.75.75 0 01-.832 0 47.877 47.877 0 00-8.104-4.342.75.75 0 01-.461-.71c.035-1.442.121-2.87.255-4.286A48.4 48.4 0 0110.94 15.473a.75.75 0 011.06 0zM12 20.75a49.6 49.6 0 00-6-3.95 49.6 49.6 0 01-4.95 3.45.75.75 0 01-.848 0 49.6 49.6 0 00-4.95-3.45A49.6 49.6 0 01.75 19.25.75.75 0 010 18.5v-7a.75.75 0 01.75-.75 49.6 49.6 0 014.95-3.45A49.6 49.6 0 0012 3.25z" />
+                </svg>
+                <span class="text-xl font-bold text-slate-800">Skillswap</span>
+            </a>
+
+            <nav class="hidden md:flex space-x-8 font-medium text-slate-600">
+                <a href="#skills" class="hover:text-teal-600 transition">Skills</a>
+                <a href="#mentors" class="hover:text-teal-600 transition">Mentors</a>
+                <a href="#how-it-works" class="hover:text-teal-600 transition">How It Works</a>
+            </nav>
+
+            <div class="flex items-center space-x-4 font-medium">
+                <a href="/login.html" class="text-slate-600 hover:text-slate-900 px-4 py-2 hidden sm:block transition">Log In</a>
+                <a href="/signup.html" class="bg-teal-600 hover:bg-teal-700 text-white px-6 py-2 rounded-lg transition shadow-sm hover:shadow-md">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="relative bg-slate-900 py-20 lg:py-32 overflow-hidden">
+            <div class="absolute inset-0 z-0 opacity-30">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Professionals collaborating" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 relative z-10 text-center text-white">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 drop-shadow-sm">
+                    Learn from Experts, Live.
+                </h1>
+                <p class="text-xl md:text-2xl text-slate-200 mb-10 max-w-2xl mx-auto font-medium leading-relaxed drop-shadow-sm">
+                    Master a new skill through <span class="text-teal-600">Skillswap</span> with verified users.
+                </p>
+
+                <div class="max-w-3xl mx-auto bg-white rounded-full shadow-xl p-2 flex items-center transform transition hover:scale-[1.01]">
+                    <div class="pl-4 pr-2 text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        </svg>
+                    </div>
+                    <input type="text" placeholder="What do you want to learn today? (e.g., Python, Public Speaking)" class="w-full bg-transparent border-none focus:ring-0 text-slate-900 placeholder-slate-500 px-2 py-2 text-lg outline-none" aria-label="Search skills">
+                    <button class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-8 py-3 rounded-full transition shrink-0 hidden sm:block shadow-sm">
+                        Find Mentor
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="how-it-works" class="py-20 bg-white border-b border-slate-100">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                    <div class="flex flex-col items-center group">
+                        <div class="bg-blue-50 p-5 rounded-full mb-6 transition group-hover:bg-blue-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-blue-600">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                            </svg>
+                        </div>
+                        <a href="/skill.html" class="text-xl font-bold text-slate-900 mb-3 hover:underline">Find a Skill</a>
+                        <p class="text-slate-600 leading-relaxed max-w-sm">Browse thousands of skills and compare verified mentors based on reviews and expertise.</p>
+                    </div>
+                    <div class="flex flex-col items-center group">
+                        <div class="bg-teal-50 p-5 rounded-full mb-6 transition group-hover:bg-teal-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-teal-600">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0h18M5.25 12h13.5h-13.5zm0 4.5h13.5h-13.5z" />
+                            </svg>
+                        </div>
+                        <a href="/chat.html" class="text-xl font-bold text-slate-900 mb-3 hover:underline"> Book a Session</a>
+                        <p class="text-slate-600 leading-relaxed max-w-sm">Schedule a 1-on-1 video call directly through their calendar at a time that works for you.</p>
+                    </div>
+                    <div class="flex flex-col items-center group">
+                        <div class="bg-indigo-50 p-5 rounded-full mb-6 transition group-hover:bg-indigo-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 text-indigo-600">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                            </svg>
+                        </div>
+                        <a href="/about.html" class="text-xl font-bold text-slate-900 mb-3 hover:underline"> About & Feature</a>
+                        <p class="text-slate-600 leading-relaxed max-w-sm">Connect via high-quality video, get personalized feedback, and accelerate your growth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="skills" class="py-20 bg-slate-50">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-end mb-10">
+                    <h2 class="text-3xl font-bold text-slate-900">Popular Skills</h2>
+                    <a href="/skills" class="text-teal-600 font-medium hover:text-teal-700 flex items-center transition">
+                        View all skills
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 ml-1">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                        </svg>
+                    </a>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <a href="/skills/technology" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md hover:border-teal-200 transition flex justify-between items-center group">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 group-hover:text-teal-700 transition mb-1">Technology</h3>
+                            <p class="text-slate-500 text-sm">Programming, Data, AI</p>
+                        </div>
+                        <div class="flex space-x-2 text-slate-400 bg-slate-50 p-3 rounded-xl group-hover:bg-teal-50 group-hover:text-teal-500 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                            </svg>
+                        </div>
+                    </a>
+
+                    <a href="/skills/design" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md hover:border-teal-200 transition flex justify-between items-center group">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 group-hover:text-teal-700 transition mb-1">Design</h3>
+                            <p class="text-slate-500 text-sm">UI/UX, Graphic, Animation</p>
+                        </div>
+                        <div class="flex space-x-2 text-slate-400 bg-slate-50 p-3 rounded-xl group-hover:bg-teal-50 group-hover:text-teal-500 transition">
+                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.077-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" />
+                            </svg>
+                        </div>
+                    </a>
+
+                    <a href="/upload.html" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md hover:border-red-200 transition flex justify-between items-center group">
+                        <div>
+                            <H3 class="text-xl font-bold text-slate-800 group-hover:text-red-700 transition mb-1">Upload videos</H3>
+                            <p class="text-slate-500 text-sm">What ever you know</p>
+                        </div>
+                        <div class="flex space-x-2 text-slate-400 bg-slate-50 p-3 rounded-xl group-hover:bg-teal-50 group-hover:text-teal-500 transition">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                           </svg>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+        <section class="flex flex-col w-full h-auto mb-0 md:flex-row md:h-[400px]">
+
+    <div 
+      class="relative flex-1 h-[250px] w-full bg-cover bg-center transition-all duration-300 ease-in-out md:h-auto md:w-auto md:hover:grow-[1.5] before:absolute before:inset-0 before:bg-black/20 hover:before:bg-black/10"
+      style="background-image: url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"
+    >
+      <h3 class="absolute top-5 left-5 m-0 font-sans text-2xl font-bold text-white [text-shadow:_1px_1px_3px_rgba(0,0,0,0.5)]">
+        Productivity
+      </h3>
+    </div>
+
+    <div 
+      class="relative flex-1 h-[250px] w-full bg-cover bg-center transition-all duration-300 ease-in-out md:h-auto md:w-auto md:hover:grow-[1.5] before:absolute before:inset-0 before:bg-black/20 hover:before:bg-black/10"
+      style="background-image: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1364&q=80');"
+    >
+      <h3 class="absolute top-5 left-5 m-0 font-sans text-2xl font-bold text-white [text-shadow:_1px_1px_3px_rgba(0,0,0,0.5)]">
+        Photography
+      </h3>
+    </div>
+
+    <div 
+      class="relative flex-1 h-[250px] w-full bg-cover bg-center transition-all duration-300 ease-in-out md:h-auto md:w-auto md:hover:grow-[1.5] before:absolute before:inset-0 before:bg-black/20 hover:before:bg-black/10"
+      style="background-image: url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80');"
+    >
+      <h3 class="absolute top-5 left-5 m-0 font-sans text-2xl font-bold text-white [text-shadow:_1px_1px_3px_rgba(0,0,0,0.5)]">
+        Fine Art
+      </h3>
+    </div>
+
+    <div 
+      class="relative flex-1 h-[250px] w-full bg-cover bg-center transition-all duration-300 ease-in-out md:h-auto md:w-auto md:hover:grow-[1.5] before:absolute before:inset-0 before:bg-black/20 hover:before:bg-black/10"
+      style="background-image: url('https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80');"
+    >
+      <h3 class="absolute top-5 left-5 m-0 font-sans text-2xl font-bold text-white [text-shadow:_1px_1px_3px_rgba(0,0,0,0.5)]">
+        Marketing
+      </h3>
+    </div>
+
+    <div 
+      class="relative flex-1 h-[250px] w-full bg-cover bg-center transition-all duration-300 ease-in-out md:h-auto md:w-auto md:hover:grow-[1.5] before:absolute before:inset-0 before:bg-black/20 hover:before:bg-black/10"
+      style="background-image: url('https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80');"
+    >
+      <h3 class="absolute top-5 left-5 m-0 font-sans text-2xl font-bold text-white [text-shadow:_1px_1px_3px_rgba(0,0,0,0.5)]">
+        Graphic Design
+      </h3>
+      <div class="absolute bottom-5 right-5 flex items-center justify-center p-2 bg-black/30 border-2 border-white rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </div>
+    </div>
+
+  </section>
+
+ <section id="explore-courses" class="bg-white py-20 text-white">
+    <div class="container mx-auto px-4">
+        
+        <h2 class="text-3xl text-black md:text-4xl font-bold text-center mb-10">
+            Explore Inspiring Online Courses
+        </h2>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-12">
+            <button class="px-5 py-2 rounded-full border border-gray-600 text-black font-bold hover:bg-teal-600 transition ">Music</button>
+            <button class="px-5 py-2 rounded-full border text-black border-gray-600 font-medium hover:bg-teal-600 transition">Drawing & Painting</button>
+            <button class="px-5 py-2 rounded-full border text-black  border-gray-600 font-medium hover:bg-teal-600 transition">Marketing</button>
+            <button class="px-5 py-2 rounded-full border text-black border-gray-600 font-medium hover:bg-teal-600 transition">Animation</button>
+            <button class="px-5 py-2 rounded-full border text-black border-gray-600 font-medium hover:bg-teal-600 transition">Programming</button>
+            <button class="px-5 py-2 rounded-full border text-black border-gray-600 font-medium hover:bg-teal-600 transition">Social Media</button>
+            <button class="px-5 py-2 rounded-full border text-black border-gray-600 font-medium hover:bg-teal-600 transition">UI/UX Design</button>
+            <button class="px-5 py-2 rounded-full border text-black border-gray-600 font-medium hover:bg-teal-600 transition">Creative Writing</button>
+            <button class="px-5 py-2 rounded-full border text-black border-gray-600 font-medium hover:bg-teal-600 transition">Film & Video</button>
+            <button class="px-5 py-2 rounded-full border text-black border-gray-600 font-medium hover:bg-teal-600 transition">Freelance & Entrepreneurship</button>
+            <button class="px-5 py-2 rounded-full border text-black border-gray-600 font-medium hover:bg-teal-600 transition">Graphic Design</button>
+            <button class="px-5 py-2 rounded-full border text-black border-gray-600 font-medium hover:bg-teal-600 transition">Photography</button>
+            
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <a href="#" class="block bg-gray-900 rounded-xl overflow-hidden group hover:shadow-lg hover:shadow-cyan-500/20 transition duration-300">
+                <div class="relative h-48">
+                    <img src="https://images.unsplash.com/photo-1552422534-a624267c876c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Piano Basics" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <span class="absolute top-3 left-3 bg-black/60 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold uppercase tracking-wider">Original</span>
+                </div>
+                <div class="p-4">
+                    <div class="flex justify-between text-sm text-gray-400 mb-3">
+                        <span>10,860 students</span>
+                        <span>31m</span>
+                    </div>
+                    <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-cyan-400 transition">Piano Basics: Learn Notes, Scales & Chords</h3>
+                    <p class="text-sm text-gray-400">Elijah Fox-Peck</p>
+                </div>
+            </a>
+
+            <a href="#" class="block bg-gray-900 rounded-xl overflow-hidden group hover:shadow-lg hover:shadow-cyan-500/20 transition duration-300">
+                <div class="relative h-48">
+                    <img src="https://images.unsplash.com/photo-1516924962500-2b4b3b99ea02?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Learn Guitar" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <span class="absolute top-3 left-3 bg-black/60 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold uppercase tracking-wider">Staff Pick</span>
+                </div>
+                <div class="p-4">
+                    <div class="flex justify-between text-sm text-gray-400 mb-3">
+                        <span>22,085 students</span>
+                        <span>2h 38m</span>
+                    </div>
+                    <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-cyan-400 transition">Learn Guitar: The Complete Beginners Guide</h3>
+                    <p class="text-sm text-gray-400">Marc Barnacle</p>
+                </div>
+            </a>
+
+            <a href="#" class="block bg-gray-900 rounded-xl overflow-hidden group hover:shadow-lg hover:shadow-cyan-500/20 transition duration-300">
+                <div class="relative h-48">
+                    <img src="https://images.unsplash.com/photo-1459749411177-287ce3284b36?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Songwriting" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+                <div class="p-4">
+                    <div class="flex justify-between text-sm text-gray-400 mb-3">
+                        <span>4,577 students</span>
+                        <span>50m</span>
+                    </div>
+                    <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-cyan-400 transition">Creative Songwriting For Beginners</h3>
+                    <p class="text-sm text-gray-400">Eve Horne</p>
+                </div>
+            </a>
+
+            <a href="#" class="block bg-gray-900 rounded-xl overflow-hidden group hover:shadow-lg hover:shadow-cyan-500/20 transition duration-300">
+                <div class="relative h-48">
+                    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Singing" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <span class="absolute top-3 left-3 bg-black/60 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold uppercase tracking-wider">Original</span>
+                </div>
+                <div class="p-4">
+                    <div class="flex justify-between text-sm text-gray-400 mb-3">
+                        <span>10,490 students</span>
+                        <span>1h 18m</span>
+                    </div>
+                    <h3 class="text-lg font-bold leading-tight mb-2 group-hover:text-cyan-400 transition">Singing Like a Star: 5 Steps to Discover Your Voice</h3>
+                    <p class="text-sm text-gray-400">Valerie Morehouse</p>
+                </div>
+            </a>
+
+        </div>
+        
+        <div class="text-center mt-12">
+            <a href="/library.html" class="inline-block px-8 py-3 rounded-full font-bold text-black bg-teal-600  hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/20">
+                See All Courses
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div class="col-span-1 md:col-span-2">
+                 <a href="/" class="flex items-center space-x-2 mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-teal-500">
+                        <path d="M11.7 2.805a.75.75 0 01.6 0A60.65 60.65 0 0122.83 8.72a.75.75 0 01-.231 1.337 49.949 49.949 0 00-9.902 3.912l-.003.002-.34.18a.75.75 0 01-.707 0A50.009 50.009 0 001.402 10.06a.75.75 0 01-.231-1.337A60.653 60.653 0 0111.7 2.805z" />
+                        <path d="M13.06 15.473a48.45 48.45 0 017.666-3.282c.134 1.414.22 2.843.255 4.285a.75.75 0 01-.46.71 47.878 47.878 0 00-8.105 4.342.75.75 0 01-.832 0 47.877 47.877 0 00-8.104-4.342.75.75 0 01-.461-.71c.035-1.442.121-2.87.255-4.286A48.4 48.4 0 0110.94 15.473a.75.75 0 011.06 0zM12 20.75a49.6 49.6 0 00-6-3.95 49.6 49.6 0 01-4.95 3.45.75.75 0 01-.848 0 49.6 49.6 0 00-4.95-3.45A49.6 49.6 0 01.75 19.25.75.75 0 010 18.5v-7a.75.75 0 01.75-.75 49.6 49.6 0 014.95-3.45A49.6 49.6 0 0012 3.25z" />
+                    </svg>
+                    <span class="text-lg font-bold text-slate-100">Skillswap</span>
+                </a>
+                <p class="text-sm">The professional platform for 1-on-1 skill sharing via video and chat. Connect, learn, and grow with verified experts.</p>
+            </div>
+            <div>
+                <h4 class="text-slate-100 font-semibold mb-4">Platform</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-teal-400 transition">Browse Skills</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition">Become a Mentor</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition">Enterprise</a></li>
+                </ul>
+            </div>
+             <div>
+                <h4 class="text-slate-100 font-semibold mb-4">Support</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-teal-400 transition">Help Center</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-teal-400 transition">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 text-center text-sm border-t border-slate-800 pt-8">
+            <p>© 2026 Skillswap. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

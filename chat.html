@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skillswap Collaboration Room</title>
+    
+    <script crossorigin src="https://unpkg.com/@daily-co/daily-js"></script>
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        /* The main container for the page */
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Header styling */
+        .header {
+            background-color: #fff;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #333;
+            font-size: 1.5rem;
+        }
+
+        /* The instruction section */
+        .idea-pad-intro {
+             padding: 20px 30px;
+             background-color: #eef4ff;
+             border-bottom: 1px solid #dce6f7;
+             color: #445566;
+        }
+
+        /* The container where the video call will live */
+        #call-container {
+            flex-grow: 1; /* Take up remaining space */
+            position: relative;
+            /* Daily Prebuilt will fill this container */
+        }
+
+        /* Optional: Styling the join button if you aren't in the call yet */
+        #join-controls {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        
+        button#join-call {
+            padding: 12px 24px;
+            background-color: #0066FF;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button#join-call:hover {
+            background-color: #0052cc;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>SkillSwap</h1>
+            <div id="status">Not joined</div>
+        </div>
+        
+        <div class="idea-pad-intro">
+            <p><strong>How to use this space:</strong> Join the call below. Use the "Share Screen" button in the bottom bar to show your work. Use the "Chat" button in the bottom right to open the text chat sidebar to explain your ideas.</p>
+        </div>
+
+        <div id="call-container">
+            <div id="join-controls">
+                <button id="join-call">Join Collaboration Room</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        // TODO: REPLACE WITH YOUR ACTUAL DAILY ROOM URL
+        const ROOM_URL = "https://your-account.daily.co/your-room-name"; 
+        // ============================================
+
+
+        let callFrame = null;
+
+        document.getElementById('join-call').addEventListener('click', initializeCall);
+
+        function initializeCall() {
+            const callContainer = document.getElementById('call-container');
+            const joinControls = document.getElementById('join-controls');
+            const status = document.getElementById('status');
+
+            // 1. Create the Daily Iframe within our container
+            callFrame = window.DailyIframe.createFrame(callContainer, {
+                iframeStyle: {
+                    width: '100%',
+                    height: '100%',
+                    border: '0',
+                    borderRadius: '12px',
+                },
+                showLeaveButton: true,
+                // You can customize the theme here (light/dark)
+                theme: {
+                    colors: {
+                        accent: '#0066FF',
+                        accentText: '#FFFFFF',
+                        background: '#FFFFFF',
+                    }
+                }
+            });
+
+            // 2. Set up event listeners to handle call state
+            callFrame
+                .on('joining-meeting', () => {
+                    joinControls.style.display = 'none';
+                    status.innerText = "Joining...";
+                })
+                .on('joined-meeting', () => {
+                    status.innerText = "Live in Room";
+                    status.style.color = "green";
+                })
+                .on('left-meeting', () => {
+                    // Clean up after leaving
+                    callFrame.destroy();
+                    joinControls.style.display = 'block';
+                    status.innerText = "Not joined";
+                    status.style.color = "black";
+                });
+
+            // 3. Join the specific room URL
+            try {
+                callFrame.join({ url: ROOM_URL });
+            } catch (e) {
+                console.error("Failed to join room:", e);
+                alert("Could not join room. Check console and ensure ROOM_URL is correct.");
+            }
+        }
+    </script>
+</body>
+</html>
